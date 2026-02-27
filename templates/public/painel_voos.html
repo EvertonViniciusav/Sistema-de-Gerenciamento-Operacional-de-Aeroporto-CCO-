@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel de Voos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/painel.css') }}">
+</head>
+<body>
+
+<header class="topo">
+    <h1>✈️ Painel de Voos</h1>
+    <p>Informações em tempo real</p>
+</header>
+
+<main class="container">
+
+    <table class="painel">
+        <thead>
+            <tr>
+                <th>Voo</th>
+                <th>Origem</th>
+                <th>Destino</th>
+                <th>Aeronave</th>
+                <th>Status</th>
+                <th>Embarque</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for voo in voos %}
+            <tr>
+                <td>{{ voo.voo }}</td>
+                <td>{{ voo.origem }}</td>
+                <td>{{ voo.destino }}</td>
+                <td>{{ voo.aeronave }}</td>
+                <td class="status {{ voo.status }}">{{ voo.status }}</td>
+                <td>
+                    {% if voo.local %}
+                        {{ voo.local }} – {{ voo.posicao }}
+                    {% else %}
+                        <span class="aguardando">Aguardando definição</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/painel.js') }}"></script>
+</body>
+</html>

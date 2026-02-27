@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel do Aeroporto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/painel_mapa.css') }}">
+    <meta http-equiv="refresh" content="15">
+</head>
+<body>
+
+<header class="topo">
+    <h1>✈️ Painel de Embarque</h1>
+    <p>Aeroporto • Informações em tempo real</p>
+</header>
+
+<main class="mapa">
+    {% for p in posicoes %}
+    <div class="posicao {{ p.status }}">
+        <h3>{{ p.local_nome }} • {{ p.numero }}</h3>
+
+        {% if p.voo_numero %}
+            <p class="voo">{{ p.voo_numero }}</p>
+            <p class="modelo">{{ p.modelo }}</p>
+        {% else %}
+            <p class="livre">— Aguardando —</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+</main>
+
+<footer class="rodape">
+    <p>Atualização automática • Sistema Operacional do Aeroporto</p>
+</footer>
+
+</body>
+</html>

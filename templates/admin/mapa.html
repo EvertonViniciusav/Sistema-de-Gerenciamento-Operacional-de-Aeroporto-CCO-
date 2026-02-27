@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Mapa do Aeroporto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mapa.css') }}">
+</head>
+<body>
+
+<h1>🗺️ Mapa Operacional do Aeroporto</h1>
+
+<div class="mapa" id="mapa">
+    {% for p in posicoes %}
+    <div class="posicao {{ p.status }}"
+         data-local="{{ p.local }}"
+         data-numero="{{ p.numero }}"
+         data-status="{{ p.status }}"
+         data-voo="{{ p.voo or '' }}"
+         data-aeronave="{{ p.aeronave or '' }}"
+         onclick="abrirModal('{{ p.local }}', '{{ p.numero }}', '{{ p.status }}', '{{ p.voo or '' }}', '{{ p.aeronave or '' }}')">
+        <strong>{{ p.local }}</strong><br>
+        Posição {{ p.numero }}<br>
+
+        {% if p.voo %}
+            ✈️ {{ p.voo }}<br>
+            {{ p.aeronave }}
+        {% else %}
+            Livre
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+<!-- MODAL -->
+<div id="modal">
+    <div class="modal-content">
+        <span class="close" onclick="fecharModal()">&times;</span>
+
+        <h2>Detalhes da Posição</h2>
+        <p><strong>Local:</strong> <span id="modalLocal"></span></p>
+        <p><strong>Posição:</strong> <span id="modalNumero"></span></p>
+        <p><strong>Status:</strong> <span id="modalStatus"></span></p>
+
+        <div id="modalVoo" style="display:none; margin-top: 15px;">
+            <p><strong>Voo Alocado:</strong> <span id="modalVooNumero"></span></p>
+            <p><strong>Aeronave:</strong> <span id="modalAeronave"></span></p>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/mapa.js') }}"></script>
+</body>
+</html>

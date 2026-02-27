@@ -1,0 +1,74 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b3c5d;
+    color: #fff;
+}
+
+.topo {
+    background: #06283d;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    padding: 30px;
+}
+
+.painel {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    color: #000;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.painel th {
+    background: #1f7a8c;
+    color: #fff;
+    padding: 15px;
+    font-size: 18px;
+}
+
+.painel td {
+    padding: 12px;
+    text-align: center;
+    font-size: 16px;
+    border-bottom: 1px solid #ddd;
+}
+
+.status {
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.status.chegando {
+    color: #1c7ed6;
+}
+
+.status.aguardando_alocacao {
+    color: #f08c00;
+}
+
+.status.alocado {
+    color: #2b8a3e;
+}
+
+.status.embarque {
+    color: #2f9e44;
+}
+
+.status.finalizado {
+    color: #868e96;
+}
+
+.aguardando {
+    color: #f03e3e;
+    font-weight: bold;
+}

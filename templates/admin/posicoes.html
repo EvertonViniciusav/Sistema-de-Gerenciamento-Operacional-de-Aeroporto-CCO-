@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Posições</title>
+</head>
+<body>
+
+<h1>Gerenciar Posições</h1>
+
+<table border="1">
+<tr>
+    <th>Local</th>
+    <th>Posição</th>
+    <th>Status</th>
+    <th>Ação</th>
+</tr>
+
+{% for p in posicoes %}
+<tr>
+    <td>{{ p.local }}</td>
+    <td>{{ p.numero }}</td>
+    <td>{{ p.status }}</td>
+    <td>
+        <form method="POST">
+            <input type="hidden" name="posicao_id" value="{{ p.id }}">
+            <select name="status">
+                <option value="livre">Livre</option>
+                <option value="bloqueada">Bloqueada</option>
+            </select>
+            <button type="submit">Salvar</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>

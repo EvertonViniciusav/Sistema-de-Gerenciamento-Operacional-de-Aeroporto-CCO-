@@ -1,0 +1,79 @@
+body {
+    background: #0f172a;
+    color: #e5e7eb;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    margin: 20px 0;
+}
+
+.mapa {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    padding: 20px;
+}
+
+.posicao {
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 14px;
+}
+
+.posicao:hover {
+    transform: scale(1.05);
+}
+
+.livre {
+    background: #16a34a;
+}
+
+.ocupada {
+    background: #dc2626;
+}
+
+.bloqueada {
+    background: #6b7280;
+}
+
+/* MODAL */
+#modal {
+    display: none;               /* começa escondido */
+    position: fixed;             /* fixa na tela inteira */
+    z-index: 1000;               /* fica acima de tudo */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;              /* rolagem se necessário */
+    background-color: rgba(0, 0, 0, 0.5); /* fundo semitransparente */
+}
+
+/* Conteúdo do modal */
+.modal-content {
+    background-color: #1e293b;   /* fundo escuro para combinar com o mapa */
+    color: #e5e7eb;             /* texto claro */
+    margin: 10% auto;            /* centraliza vertical e horizontal */
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;                /* largura do modal */
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.7);
+}
+
+/* Botão de fechar */
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #fff;
+}

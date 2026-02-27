@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel Administrativo - Aeroporto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<header class="topo">
+    <h1>✈️ Painel Administrativo do Aeroporto</h1>
+</header>
+
+<main class="container">
+
+    <!-- VISÃO GERAL -->
+    <section class="card">
+        <h2>Visão Geral</h2>
+        <div class="grid-resumo">
+            <div class="resumo-box">Total de Voos: <strong>{{ total_voos }}</strong></div>
+            <div class="resumo-box">Livres: <strong>{{ livres }}</strong></div>
+            <div class="resumo-box">Ocupadas: <strong>{{ ocupadas }}</strong></div>
+            <div class="resumo-box">Bloqueadas: <strong>{{ bloqueadas }}</strong></div>
+        </div>
+    </section>
+
+    <!-- MAPA -->
+    <section class="card">
+        <h2>Mapa de Posições</h2>
+
+        {% for local in locais %}
+        <div class="local">
+            <h3>{{ local.nome }}</h3>
+
+            <div class="posicoes">
+                {% for pos in local.posicoes %}
+                <div 
+                    class="posicao {{ pos.status }}"
+                    data-id="{{ pos.id }}"
+                    data-local="{{ local.nome }}"
+                    data-numero="{{ pos.numero }}"
+                    data-status="{{ pos.status }}"
+                    onclick="abrirModal(this)"
+                >
+                    {{ pos.numero }}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+
+</main>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="fecharModal()">&times;</span>
+
+        <h2>Posição</h2>
+
+        <p><strong>Local:</strong> <span id="modalLocal"></span></p>
+        <p><strong>Posição:</strong> <span id="modalNumero"></span></p>
+        <p><strong>Status:</strong> <span id="modalStatus"></span></p>
+
+        <!-- ALOCAR -->
+        <div id="areaAlocacao" style="margin-top:15px; display:none;">
+            <label>Selecionar voo:</label>
+            <select id="selectVoo"></select>
+            <button class="btn liberar" onclick="alocarVoo()">Alocar Voo</button>
+        </div>
+
+        <!-- DESALOCAR -->
+        <div id="areaDesalocar" style="margin-top:15px; display:none;">
+            <button class="btn bloquear" onclick="desalocar()">Desalocar Voo</button>
+        </div>
+
+        <!-- BLOQUEIO -->
+        <div class="acoes">
+            <button class="btn bloquear" onclick="bloquear()">Bloquear</button>
+            <button class="btn liberar" onclick="liberar()">Liberar</button>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

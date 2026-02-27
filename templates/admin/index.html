@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Centro de Controle Aeroportuário</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cco.css') }}">
+</head>
+<body>
+
+<header class="topo">
+    <h1>✈️ Centro de Controle e Operação Aeroportuária</h1>
+    <p id="hora"></p>
+</header>
+
+<main class="cards">
+
+    <div class="card" onclick="abrirModal('modalLocais')">📍 Cadastrar Locais</div>
+    <div class="card" onclick="abrirModal('modalPosicoes')">🅿️ Cadastrar Posições</div>
+    <div class="card" onclick="abrirModal('modalAeronaves')">✈️ Cadastrar Aeronaves</div>
+    <div class="card" onclick="abrirModal('modalVoos')">🛫 Cadastrar Voo</div>
+    
+    <a class="card" href="/painel">📺 Painel de Voos</a>
+    <a class="card" href="/mapa">🗺️ Painel de Operação</a>
+    <a class="card" href="/admin">🧠 Painel CCO</a>
+
+</main>
+
+<!-- ================= MODAIS ================= -->
+
+<!-- MODAL LOCAIS -->
+<div class="modal" id="modalLocais">
+  <div class="modal-content">
+    <span class="close" onclick="fecharModal('modalLocais')">&times;</span>
+    <h2>📍 Locais</h2>
+
+    <input type="text" id="localNome" placeholder="Nome do local">
+    <button onclick="cadastrarLocal()">Cadastrar</button>
+
+    <h3>Cadastrados</h3>
+    <ul id="listaLocais"></ul>
+  </div>
+</div>
+
+<!-- MODAL POSIÇÕES -->
+<div class="modal" id="modalPosicoes">
+  <div class="modal-content">
+    <span class="close" onclick="fecharModal('modalPosicoes')">&times;</span>
+    <h2>🅿️ Posições</h2>
+
+    <select id="posicaoLocal"></select>
+    <input type="number" id="posicaoNumero" placeholder="Número">
+    <button onclick="cadastrarPosicao()">Cadastrar</button>
+
+    <h3>Cadastradas</h3>
+    <ul id="listaPosicoes"></ul>
+  </div>
+</div>
+
+<!-- MODAL AERONAVES -->
+<div class="modal" id="modalAeronaves">
+  <div class="modal-content">
+    <span class="close" onclick="fecharModal('modalAeronaves')">&times;</span>
+    <h2>✈️ Aeronaves</h2>
+
+    <input type="text" id="aeronaveNome" placeholder="Modelo">
+    <button onclick="cadastrarAeronave()">Cadastrar</button>
+
+    <h3>Cadastradas</h3>
+    <ul id="listaAeronaves"></ul>
+  </div>
+</div>
+
+<!-- MODAL VOOS -->
+<div class="modal" id="modalVoos">
+  <div class="modal-content">
+    <span class="close" onclick="fecharModal('modalVoos')">&times;</span>
+    <h2>🛫 Cadastrar Voo</h2>
+
+    <input type="text" id="vooNumero" placeholder="Número do voo">
+    <input type="text" id="vooOrigem" placeholder="Origem">
+    <input type="text" id="vooDestino" placeholder="Destino">
+
+    <select id="vooAeronave"></select>
+
+    <button onclick="cadastrarVoo()">Cadastrar</button>
+
+    <h3>Voos cadastrados</h3>
+    <ul id="listaVoos"></ul>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/cco.js') }}"></script>
+</body>
+</html>

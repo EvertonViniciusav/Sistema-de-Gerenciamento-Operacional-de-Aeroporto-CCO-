@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Alocação de Voos</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<h1>Alocação de Voos</h1>
+
+<form method="POST">
+
+    <!-- SELEÇÃO DO VOO -->
+    <label for="voo">Voo:</label><br>
+    <select id="voo" name="voo_id" required>
+        {% for v in voos %}
+        <option value="{{ v.id }}" data-modelo="{{ v.modelo_id }}">
+            {{ v.numero }} - {{ v.modelo }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <!-- SELEÇÃO DA POSIÇÃO -->
+    <label for="posicao">Posição disponível:</label><br>
+    <select id="posicao" name="posicao_id" required>
+        {% for p in posicoes %}
+        <option value="{{ p.id }}">
+            {{ p.local }} - Posição {{ p.numero }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <button type="submit">Alocar Voo</button>
+</form>
+
+<br>
+
+<!-- MENSAGENS -->
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul>
+      {% for msg in messages %}
+        <li>{{ msg }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+<!-- SCRIPT -->
+<script src="/static/js/alocacao.js"></script>
+
+</body>
+</html>

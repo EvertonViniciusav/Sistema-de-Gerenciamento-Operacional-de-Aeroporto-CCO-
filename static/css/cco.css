@@ -1,0 +1,102 @@
+body {
+    margin: 0;
+    background: #0f172a;
+    color: #e5e7eb;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.topo {
+    text-align: center;
+    padding: 30px 20px;
+    background: #020617;
+}
+
+.topo h1 {
+    font-size: 40px;
+}
+
+.cards {
+    max-width: 1200px;          /* limita largura */
+    margin: 0 auto;             /* centraliza */
+    padding: 40px 60px;         /* espaço nas laterais */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;                  /* mais espaço entre os cards */
+}
+
+a {
+    text-decoration: none;
+    color: #e5e7eb;
+}
+.card {
+    background: #1e293b;
+    padding: 32px 25px;         /* card mais “alto” */
+    border-radius: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: .25s;
+    font-size: 22px;            /* 👈 aumenta o texto */
+    font-weight: 500;
+}
+
+.card:hover {
+    background: #334155;
+    transform: scale(1.05);
+}
+
+.card:hover {
+    background: #334155;
+    transform: scale(1.04);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    z-index: 999;
+}
+
+.modal-content {
+    background: #020617;
+    width: 400px;
+    margin: 8% auto;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.modal-content.large {
+    width: 600px;
+}
+
+.close {
+    float: right;
+    cursor: pointer;
+    font-size: 22px;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #2563eb;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+ul {
+    padding-left: 18px;
+}
